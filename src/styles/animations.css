@@ -1,0 +1,215 @@
+/*
+  A cena é a fotografia paginaprincipal.png (1672×941, 16:9).
+  Luzes e símbolos são véus por cima dela. Nada aqui redesenha a imagem.
+*/
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #09090b;
+  pointer-events: none;
+}
+
+.scene__frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100vw, calc(100svh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+  overflow: hidden;
+  transform: translateX(-50%);
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .scene__frame {
+    top: 4.75rem;
+    width: 100vw;
+    height: auto;
+  }
+}
+
+.scene__motion,
+.scene__picture,
+.scene__photo,
+.scene__dim,
+.scene__lamp {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene__photo {
+  display: block;
+  max-width: none;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Véu inicial. Mais denso sobre a luminária (miolo em 20% × 29%), sem apagar o cômodo. */
+.scene__dim {
+  background:
+    radial-gradient(ellipse 28% 34% at 18% 42%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 74%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.4) 100%),
+    rgba(0, 0, 0, 0.32);
+  opacity: 0;
+}
+
+/*
+  Brilho no miolo do quebra-luz (20% × 29% da foto)
+  e queda da luz para baixo, sobre a parede e as tomadas.
+*/
+.scene__lamp {
+  background:
+    radial-gradient(
+      ellipse 12% 10% at 20% 29%,
+      rgba(255, 244, 224, 0.95) 0%,
+      rgba(255, 210, 150, 0.5) 30%,
+      rgba(255, 184, 110, 0.16) 54%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 24% 32% at 15% 52%,
+      rgba(255, 196, 120, 0.34) 0%,
+      rgba(255, 170, 90, 0.12) 46%,
+      transparent 72%
+    );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform-origin: 22.04% 0%;
+}
+
+/* Emblema central: x 35–65%, y 29–75% da fotografia. */
+.scene__symbols {
+  position: absolute;
+  left: 33%;
+  top: 22%;
+  width: 37%;
+  height: 54%;
+  background: radial-gradient(ellipse at 50% 48%, rgba(255, 250, 240, 0.95) 0%, rgba(255, 244, 220, 0.28) 42%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  filter: blur(10px);
+}
+
+/*
+  Quando a furadeira isolada existir, ela ocupa o quadro inteiro
+  e gira em torno do corpo da ferramenta.
+*/
+.scene__drill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 84% 45%;
+  pointer-events: none;
+}
+
+/* A parede sem a luminária cobre a foto. A luminária isolada gira no fio. */
+.scene__plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.scene__fixture {
+  position: absolute;
+  left: 12.373%;
+  top: -4.104%;
+  width: 19.293%;
+  height: 39.282%;
+  transform-origin: 50.106% 10.448%;
+  pointer-events: none;
+}
+
+.scene__fixture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.scene__fixture-off {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 1%;
+  height: 26%;
+  background: radial-gradient(
+    ellipse 68% 78% at 50% 62%,
+    rgba(8, 7, 6, 0.94) 0%,
+    rgba(14, 11, 8, 0.72) 40%,
+    rgba(14, 11, 8, 0) 70%
+  );
+  mix-blend-mode: multiply;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.js:not(.reduce-motion) .scene__fixture {
+  transform: rotate(-8deg);
+}
+
+html.js:not(.reduce-motion) .scene__fixture-off {
+  opacity: 1;
+}
+
+html.js:not(.reduce-motion) .scene__dim {
+  opacity: 1;
+}
+
+html.js:not(.reduce-motion) [data-entrada],
+html.js:not(.reduce-motion) [data-chamada-titulo],
+html.js:not(.reduce-motion) [data-chamada-subtitulo] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__dim,
+  .scene__symbols,
+  .scene__fixture-off {
+    opacity: 0 !important;
+  }
+
+  .scene__lamp {
+    opacity: 0.42 !important;
+  }
+
+  .scene__fixture {
+    transform: none !important;
+  }
+
+  [data-entrada],
+  [data-chamada-titulo],
+  [data-chamada-subtitulo] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+html.reduce-motion .scene__dim,
+html.reduce-motion .scene__symbols,
+html.reduce-motion .scene__fixture-off {
+  opacity: 0 !important;
+}
+
+html.reduce-motion .scene__lamp {
+  opacity: 0.42 !important;
+}
+
+html.reduce-motion .scene__fixture {
+  transform: none !important;
+}
+
+html.reduce-motion [data-entrada],
+html.reduce-motion [data-chamada-titulo],
+html.reduce-motion [data-chamada-subtitulo] {
+  opacity: 1 !important;
+  transform: none !important;
+}

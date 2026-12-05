@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elétrica e montagem de móveis</title>
+    <meta
+      name="description"
+      content="Serviços de elétrica e montagem de móveis. Apresentação do profissional, forma de trabalho e contato."
+    />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="/images/layers/pagina-sem-iluminaria.png" type="image/png" />
+    <link rel="preload" as="image" href="/images/layers/luminaria.png" type="image/png" />
+    <script>
+      document.documentElement.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('reduce-motion');
+      }
+      window.setTimeout(function () {
+        if (!document.documentElement.hasAttribute('data-script')) {
+          document.documentElement.classList.add('reduce-motion');
+        }
+      }, 4000);
+    </script>
+    <style>
+      html.js:not(.reduce-motion) [data-entrada] { opacity: 0; }
+      html.js:not(.reduce-motion) [data-chamada-titulo],
+      html.js:not(.reduce-motion) [data-chamada-subtitulo] { opacity: 0; }
+      html.js:not(.reduce-motion) [data-luz-ambiente] { opacity: 1; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+    <div class="scene" aria-hidden="true">
+      <div class="scene__frame" data-cena-quadro>
+        <div class="scene__motion" data-cena-motion>
+          <img
+            class="scene__photo"
+            data-cena-imagem
+            src="/images/original/paginaprincipal.png"
+            alt=""
+            width="1672"
+            height="941"
+            fetchpriority="high"
+          />
+          <img
+            class="scene__plate"
+            data-parede-sem-luminaria
+            src="/images/layers/pagina-sem-iluminaria.png"
+            alt=""
+            width="1672"
+            height="941"
+          />
+          <div class="scene__fixture" data-luminaria>
+            <img src="/images/layers/luminaria.png" alt="" width="946" height="1084" />
+            <span class="scene__fixture-off" data-luminaria-apagada></span>
+          </div>
+          <div class="scene__dim" data-luz-ambiente></div>
+          <div class="scene__lamp" data-luz-lampada></div>
+          <div class="scene__symbols" data-luz-simbolos></div>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header" data-header>
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+        <a class="brand" href="#inicio">Elétrica · Móveis</a>
+        <button
+          class="menu-button md:hidden"
+          type="button"
+          data-menu-botao
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          Menu
+        </button>
+        <nav class="site-nav" id="menu" data-menu aria-label="Seções">
+          <ul class="m-0 list-none p-0">
+            <li><a href="#inicio" aria-current="page">Início</a></li>
+            <li><a href="#quem-sou">Quem sou eu</a></li>
+            <li><a href="#como-trabalho">Como eu trabalho</a></li>
+            <li><a href="#fale-comigo">Fale comigo</a></li>
+          </ul>
+        </nav>
+        <a class="header-contact hidden md:inline-flex md:items-center" href="#whatsapp">WhatsApp</a>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio" aria-labelledby="titulo-inicio">
+        <div class="hero__chamada">
+          <p class="hero__titulo" data-chamada-titulo>
+            <span>Soluções práticas</span>
+            <span>para o seu dia a dia</span>
+          </p>
+          <p class="hero__subtitulo" data-chamada-subtitulo>
+            Serviços de montagem de móveis e ajustes elétricos com qualidade e preço justo.
+          </p>
+        </div>
+        <div class="hero__intro">
+          <p class="eyebrow" data-entrada>Elétrica e montagem de móveis</p>
+          <h1 id="titulo-inicio" data-entrada>Nome do empreendedor</h1>
+          <p class="lead" data-entrada>Frase de apresentação</p>
+          <div data-entrada>
+            <a class="button" href="#fale-comigo">Solicitar orçamento</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="relative z-10 px-5 py-20 md:py-28" id="quem-sou" aria-labelledby="titulo-quem">
+        <div class="panel mx-auto max-w-3xl px-6 py-10 md:px-12 md:py-14">
+          <p class="eyebrow">Sobre</p>
+          <h2 id="titulo-quem">Quem sou eu</h2>
+          <p class="prose mt-6">Espaço reservado para a descrição profissional.</p>
+        </div>
+      </section>
+
+      <section class="relative z-10 px-5 py-20 md:py-28" id="como-trabalho" aria-labelledby="titulo-trabalho">
+        <div class="panel mx-auto max-w-5xl px-6 py-10 md:px-12 md:py-14">
+          <p class="eyebrow">Serviços</p>
+          <h2 id="titulo-trabalho">Como eu trabalho</h2>
+          <div class="mt-10 grid gap-8 md:grid-cols-2">
+            <article class="service">
+              <h3>Elétrica</h3>
+              <p class="prose mt-3">Espaço reservado para a descrição deste serviço.</p>
+            </article>
+            <article class="service">
+              <h3>Montagem de móveis</h3>
+              <p class="prose mt-3">Espaço reservado para a descrição deste serviço.</p>
+            </article>
+          </div>
+          <h3 class="mt-12">Trabalhos realizados</h3>
+          <ul class="mt-6 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-3">
+            <li class="frame-slot">Fotografia</li>
+            <li class="frame-slot">Fotografia</li>
+            <li class="frame-slot">Fotografia</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="relative z-10 px-5 py-20 md:py-28" id="fale-comigo" aria-labelledby="titulo-contato">
+        <div class="panel mx-auto max-w-3xl px-6 py-10 md:px-12 md:py-14">
+          <p class="eyebrow">Contato</p>
+          <h2 id="titulo-contato">Fale comigo</h2>
+          <p class="prose mt-6">Espaço reservado para o pedido de orçamento e os canais de contato.</p>
+          <ul class="contact-list">
+            <li id="whatsapp">
+              <strong>WhatsApp</strong>
+              <span>Número ainda não informado</span>
+            </li>
+            <li id="instagram">
+              <strong>Instagram</strong>
+              <span>Perfil ainda não informado</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="mx-auto max-w-3xl">Elétrica e montagem de móveis</p>
+    </footer>
+
+    <noscript>
+      <style>
+        body { margin: 0; background: #09090b; color: #f6f3ee; font-family: "Segoe UI", sans-serif; }
+        .scene { position: static; overflow: visible; }
+        .scene__photo { width: 100%; height: auto; }
+        .scene__dim, .scene__lamp, .scene__symbols { display: none; }
+        a { color: #f6f3ee; }
+        header, main, footer, section { position: static; padding: 1rem 1.25rem; }
+      </style>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
