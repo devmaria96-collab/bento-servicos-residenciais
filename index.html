@@ -15,8 +15,8 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="/images/layers/pagina-sem-iluminaria.png" type="image/png" />
-    <link rel="preload" as="image" href="/images/layers/luminaria.png" type="image/png" />
+    <link rel="preload" as="image" href="/images/layers/fundo-paginainicial.png" type="image/png" />
+    <link rel="preload" as="image" href="/images/layers/luminaria-paginainicial.png" type="image/png" />
     <script>
       document.documentElement.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -42,26 +42,30 @@
       <div class="scene__frame" data-cena-quadro>
         <div class="scene__motion" data-cena-motion>
           <img
-            class="scene__photo"
+            class="scene__photo scene__plate"
             data-cena-imagem
-            src="/images/original/paginaprincipal.png"
+            data-parede-sem-luminaria
+            data-cena-sem-furadeira
+            src="/images/layers/fundo-paginainicial.png"
             alt=""
-            width="1672"
-            height="941"
+            width="1642"
+            height="958"
             fetchpriority="high"
           />
-          <img
-            class="scene__plate"
-            data-parede-sem-luminaria
-            src="/images/layers/pagina-sem-iluminaria.png"
-            alt=""
-            width="1672"
-            height="941"
-          />
           <div class="scene__fixture" data-luminaria>
-            <img src="/images/layers/luminaria.png" alt="" width="946" height="1084" />
+            <img src="/images/layers/luminaria-paginainicial.png" alt="" width="339" height="346" />
             <span class="scene__fixture-off" data-luminaria-apagada></span>
           </div>
+          <div class="scene__tool" data-furadeira>
+            <img class="scene__tool-body" src="/images/layers/furadeira-paginainicial.png" alt="" width="237" height="267" />
+          </div>
+          <img
+            class="scene__emblem"
+            src="/images/layers/zipezap.png"
+            alt=""
+            width="1208"
+            height="1302"
+          />
           <div class="scene__dim" data-luz-ambiente></div>
           <div class="scene__lamp" data-luz-lampada></div>
           <div class="scene__symbols" data-luz-simbolos></div>
@@ -178,6 +182,8 @@
         header, main, footer, section { position: static; padding: 1rem 1.25rem; }
       </style>
     </noscript>
+    <audio data-som-interruptor preload="none"></audio>
+    <audio data-som-furadeira preload="none"></audio>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

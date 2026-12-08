@@ -1,5 +1,5 @@
 /*
-  A cena é a fotografia paginaprincipal.png (1672×941, 16:9).
+  A cena é a fotografia paginainicial.png (1642×958).
   Luzes e símbolos são véus por cima dela. Nada aqui redesenha a imagem.
 */
 
@@ -16,8 +16,8 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: max(100vw, calc(100svh * 1672 / 941));
-  aspect-ratio: 1672 / 941;
+  width: max(100vw, calc(100svh * 1642 / 958));
+  aspect-ratio: 1642 / 958;
   overflow: hidden;
   transform: translateX(-50%);
 }
@@ -51,7 +51,7 @@
 /* Véu inicial. Mais denso sobre a luminária (miolo em 20% × 29%), sem apagar o cômodo. */
 .scene__dim {
   background:
-    radial-gradient(ellipse 28% 34% at 18% 42%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 74%),
+    radial-gradient(ellipse 28% 34% at 22% 36%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 74%),
     linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.4) 100%),
     rgba(0, 0, 0, 0.32);
   opacity: 0;
@@ -64,47 +64,68 @@
 .scene__lamp {
   background:
     radial-gradient(
-      ellipse 12% 10% at 20% 29%,
+      ellipse 12% 10% at 24% 34%,
       rgba(255, 244, 224, 0.95) 0%,
       rgba(255, 210, 150, 0.5) 30%,
       rgba(255, 184, 110, 0.16) 54%,
       transparent 74%
     ),
     radial-gradient(
-      ellipse 24% 32% at 15% 52%,
+      ellipse 24% 32% at 20% 48%,
       rgba(255, 196, 120, 0.34) 0%,
       rgba(255, 170, 90, 0.12) 46%,
       transparent 72%
     );
   mix-blend-mode: screen;
   opacity: 0;
-  transform-origin: 22.04% 0%;
+  transform-origin: 19.18% 0%;
 }
 
-/* Emblema central: x 35–65%, y 29–75% da fotografia. */
+/* Símbolos em camada própria, cerca de 60% da largura original gravada na foto. */
+.scene__emblem {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  width: calc(var(--cena-altura, 100svh) * 0.364);
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  top: calc(var(--cena-altura, 100svh) * 0.355 - min(129px, var(--cena-altura, 100svh) * 0.158) - 18px);
+}
+
+/* O brilho acompanha o emblema. */
 .scene__symbols {
   position: absolute;
-  left: 33%;
-  top: 22%;
-  width: 37%;
-  height: 54%;
-  background: radial-gradient(ellipse at 50% 48%, rgba(255, 250, 240, 0.95) 0%, rgba(255, 244, 220, 0.28) 42%, transparent 70%);
+  left: 50%;
+  z-index: 1;
+  width: calc(var(--cena-altura, 100svh) * 0.364);
+  height: calc(var(--cena-altura, 100svh) * 0.392);
+  transform: translateX(-50%);
+  top: calc(var(--cena-altura, 100svh) * 0.355 - min(129px, var(--cena-altura, 100svh) * 0.158) - 18px);
+  background: radial-gradient(ellipse at 50% 52%, rgba(255, 250, 240, 0.95) 0%, rgba(255, 244, 220, 0.28) 42%, transparent 70%);
   mix-blend-mode: screen;
   opacity: 0;
   filter: blur(10px);
+  pointer-events: none;
 }
 
-/*
-  Quando a furadeira isolada existir, ela ocupa o quadro inteiro
-  e gira em torno do corpo da ferramenta.
-*/
-.scene__drill {
+/* A furadeira fica sobre a bancada e vibra em torno da base. */
+.scene__tool {
   position: absolute;
-  inset: 0;
+  left: 83.922%;
+  top: 28.601%;
+  width: 14.434%;
+  height: 27.871%;
+  transform-origin: 64.1% 98.9%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scene__tool-body {
+  display: block;
   width: 100%;
   height: 100%;
-  transform-origin: 84% 45%;
-  pointer-events: none;
+  max-width: none;
 }
 
 /* A parede sem a luminária cobre a foto. A luminária isolada gira no fio. */
@@ -120,11 +141,11 @@
 
 .scene__fixture {
   position: absolute;
-  left: 12.373%;
-  top: -4.104%;
-  width: 19.293%;
-  height: 39.282%;
-  transform-origin: 50.106% 10.448%;
+  left: 9.622%;
+  top: 0%;
+  width: 20.646%;
+  height: 36.117%;
+  transform-origin: 46.31% 0%;
   pointer-events: none;
 }
 
@@ -137,10 +158,10 @@
 
 .scene__fixture-off {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 1%;
-  height: 26%;
+  left: 12%;
+  right: 12%;
+  bottom: 2%;
+  height: 30%;
   background: radial-gradient(
     ellipse 68% 78% at 50% 62%,
     rgba(8, 7, 6, 0.94) 0%,
@@ -181,7 +202,8 @@ html.js:not(.reduce-motion) [data-chamada-subtitulo] {
     opacity: 0.42 !important;
   }
 
-  .scene__fixture {
+  .scene__fixture,
+  .scene__tool {
     transform: none !important;
   }
 
@@ -203,7 +225,8 @@ html.reduce-motion .scene__lamp {
   opacity: 0.42 !important;
 }
 
-html.reduce-motion .scene__fixture {
+html.reduce-motion .scene__fixture,
+html.reduce-motion .scene__tool {
   transform: none !important;
 }
 

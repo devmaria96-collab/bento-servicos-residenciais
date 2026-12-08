@@ -156,7 +156,8 @@ section[id] {
   align-items: center;
   text-align: center;
   pointer-events: none;
-  top: calc(var(--cena-quadro-topo, 0px) + var(--cena-altura, 100svh) * 0.675);
+  gap: 18px;
+  top: calc(var(--cena-quadro-topo, 0px) + var(--cena-altura, 100svh) * 0.675 - min(129px, var(--cena-altura, 100svh) * 0.158));
 }
 
 .hero__titulo {
@@ -175,8 +176,8 @@ section[id] {
 }
 
 .hero__subtitulo {
-  max-width: min(28rem, 62vw);
-  margin: 0.85rem 0 0;
+  max-width: min(20rem, calc(var(--cena-altura, 100svh) * 0.32));
+  margin: 0;
   color: #fff;
   font-size: clamp(0.92rem, 1.2vw, 1.12rem);
   font-weight: 400;
@@ -186,16 +187,27 @@ section[id] {
 
 @media (max-aspect-ratio: 5/4) {
   .hero__chamada {
-    top: calc(var(--cena-quadro-topo, 4.75rem) + var(--cena-altura, calc(100vw * 941 / 1672)) * 0.67);
+    gap: 16px;
+    top: calc(var(--cena-quadro-topo, 4.75rem) + var(--cena-altura, calc(100vw * 958 / 1642)) * 0.319 + 20px);
+  }
+
+  .scene__emblem,
+  .scene__symbols {
+    top: 4px;
   }
 
   .hero__titulo {
-    font-size: clamp(1.05rem, 4.4vw, 1.45rem);
+    font-size: clamp(0.92rem, 3.5vw, 1.25rem);
   }
 
   .hero__subtitulo {
-    max-width: min(17rem, 78vw);
-    margin-top: 0.4rem;
+    position: absolute;
+    top: calc(var(--cena-altura, calc(100vw * 958 / 1642)) * 0.681 - 8px);
+    left: 1.25rem;
+    right: 1.25rem;
+    width: auto;
+    max-width: 22rem;
+    margin: 0 auto;
     font-size: clamp(0.72rem, 2.7vw, 0.88rem);
     line-height: 1.4;
   }
@@ -218,10 +230,11 @@ html:not(.cena-contida) .hero::before {
 }
 
 @media (max-aspect-ratio: 5/4) {
-  .hero {
+  .hero,
+  html.cena-contida .hero {
     display: block;
     min-height: 0;
-    padding-top: calc(4.75rem + (100vw * 941 / 1672) + 1.75rem);
+    padding-top: calc(var(--cena-topo, 4.75rem) + var(--cena-altura, calc(100vw * 958 / 1642)) + 6.25rem);
   }
 }
 
@@ -229,6 +242,12 @@ html.cena-contida .hero {
   display: block;
   min-height: 0;
   padding-top: calc(var(--cena-topo) + var(--cena-altura) + 1.75rem);
+}
+
+@media (max-aspect-ratio: 5/4) {
+  html.cena-contida .hero {
+    padding-top: calc(var(--cena-topo, 4.75rem) + var(--cena-altura, calc(100vw * 958 / 1642)) + 6.5rem);
+  }
 }
 
 html.cena-contida .hero::before {

@@ -21,7 +21,7 @@ import gsap from 'gsap';
   <img data-cena-sem-furadeira class="scene__plate" alt="" src="/images/layers/cena-sem-furadeira.webp" />
   <img data-furadeira class="scene__drill" alt="" src="/images/layers/furadeira.webp" />
 
-  A broca não é separada: nesta foto ela é curta e o mandril a cobre.
+  A broca isolada não entra na cena. A ferramenta visível é só furadeira.png.
   Não há partículas. A ferramenta está apoiada, não furando a bancada.
 
   Luminária — o balanço também depende de duas camadas do mesmo quadro (1672×941).
@@ -193,40 +193,37 @@ export function iniciarSequenciaDeAbertura() {
   // Acontece durante o balanço, quando a camada da luminária existe.
   // Oscilação curta, sem flash branco. No fim, véu e brilho saem
   // e permanece a iluminação original da fotografia.
-  linha.addLabel('lampada', 0.5);
+  linha.addLabel('lampada', 1);
   linha
-    .to(lampada, { opacity: 0.22, duration: 0.14, ease: 'power1.out' }, 0.5)
-    .to(lampada, { opacity: 0.08, duration: 0.1, ease: 'power1.inOut' }, 0.64)
-    .to(lampada, { opacity: 0.52, duration: 0.24, ease: 'power2.out' }, 0.76)
-    .to(dim, { opacity: 0.42, duration: 0.46, ease: 'power2.out' }, 0.7)
-    .to(lampada, { opacity: 0.3, duration: 0.14 }, 1.08)
-    .to(dim, { opacity: 0.55, duration: 0.12 }, 1.06)
-    .to(lampada, { opacity: luminariaPronta ? 0.42 : 0, duration: 0.38, ease: 'power1.out' }, 1.22)
-    .to(dim, { opacity: 0, duration: 0.42, ease: 'power1.inOut' }, 1.18);
+    .to(lampada, { opacity: 0.22, duration: 0.14, ease: 'power1.out' }, 1)
+    .to(lampada, { opacity: 0.08, duration: 0.1, ease: 'power1.inOut' }, 1.14)
+    .to(lampada, { opacity: 0.52, duration: 0.24, ease: 'power2.out' }, 1.26)
+    .to(dim, { opacity: 0.42, duration: 0.46, ease: 'power2.out' }, 1.2)
+    .to(lampada, { opacity: 0.3, duration: 0.14 }, 1.58)
+    .to(dim, { opacity: 0.55, duration: 0.12 }, 1.56)
+    .to(lampada, { opacity: luminariaPronta ? 0.42 : 0, duration: 0.38, ease: 'power1.out' }, 1.72)
+    .to(dim, { opacity: 0, duration: 0.42, ease: 'power1.inOut' }, 1.68);
 
-  // Etapa 3 — furadeira.
-  // Sem as duas camadas, fica só uma respiração curta.
-  // Com as camadas, a ferramenta vibra, avança um pouco e volta ao lugar.
-  const inicioFuradeira = 1.55;
+  agendarSom(linha, '[data-som-interruptor]', 1);
+
+  const inicioFuradeira = 2;
   linha.addLabel('furadeira', inicioFuradeira);
 
   if (furadeiraPronta) {
     adicionarMovimentoDaFuradeira(linha, furadeira, inicioFuradeira);
+    agendarSom(linha, '[data-som-furadeira]', inicioFuradeira);
+    linha.call(() => pararSom('[data-som-furadeira]'), null, inicioFuradeira + 1.5);
   }
 
-  const inicioSimbolos = furadeiraPronta ? 2.8 : 2.05;
-  const inicioTexto = furadeiraPronta ? 2.55 : 1.8;
+  const inicioSimbolos = 3.5;
+  const inicioTexto = 4.15;
 
-  // Etapa 4 — símbolos centrais. Um pulso e a volta à foto original.
   linha.addLabel('simbolos', inicioSimbolos);
   linha
-    .to(simbolos, { opacity: 0.48, duration: 0.3, ease: 'power2.out' }, inicioSimbolos)
-    .to(simbolos, { opacity: 0.2, duration: 0.18, ease: 'power1.inOut' }, inicioSimbolos + 0.3)
-    .to(simbolos, { opacity: 0.4, duration: 0.16, ease: 'power1.inOut' }, inicioSimbolos + 0.48)
-    .to(simbolos, { opacity: 0, duration: 0.34, ease: 'power1.out' }, inicioSimbolos + 0.66);
+    .to(simbolos, { opacity: 0.48, duration: 0.22, ease: 'power2.out' }, inicioSimbolos)
+    .to(simbolos, { opacity: 0.18, duration: 0.12, ease: 'power1.inOut' }, inicioSimbolos + 0.22)
+    .to(simbolos, { opacity: 0, duration: 0.16, ease: 'power1.out' }, inicioSimbolos + 0.34);
 
-  // Etapa 5 — nome, frase e orçamento entram durante a abertura.
-  // O menu e o contato não fazem parte deste grupo: já nascem visíveis.
   linha.addLabel('interface', inicioTexto);
   linha.fromTo(
     textos,
@@ -242,19 +239,18 @@ export function iniciarSequenciaDeAbertura() {
     inicioTexto,
   );
 
-  // Título e subtítulo da cena, depois do acendimento. A luminária não muda.
   if (tituloCena && subtituloCena) {
     linha.fromTo(
       tituloCena,
       { opacity: 0, y: 18 },
       { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out', clearProps: 'transform' },
-      1.72,
+      4,
     );
     linha.fromTo(
       subtituloCena,
       { opacity: 0, y: 14 },
       { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', clearProps: 'transform' },
-      2.08,
+      5,
     );
   }
 
@@ -274,38 +270,54 @@ function adicionarBalancoDaLuminaria(linha, luminaria, luz, apagada) {
     { rotation: 0, duration: 0.7, ease: 'power2.out' },
   ];
 
-  gsap.set(luminaria, { transformOrigin: '50.106% 10.448%', rotation: -8 });
-  gsap.set(luz, { transformOrigin: '22.04% 0%', rotation: -8 });
+  gsap.set(luminaria, { transformOrigin: '46.31% 0%', rotation: -8 });
+  gsap.set(luz, { transformOrigin: '19.18% 0%', rotation: -8 });
   if (apagada) gsap.set(apagada, { opacity: 1 });
 
-  linha.to(luminaria, { keyframes: passos, ease: 'none' }, 0.5);
-  linha.to(luz, { keyframes: passos, ease: 'none' }, 0.5);
+  linha.to(luminaria, { keyframes: passos, ease: 'none' }, 0);
+  linha.to(luz, { keyframes: passos, ease: 'none' }, 0);
   if (apagada) {
-    linha.to(apagada, { opacity: 0, duration: 0.9, ease: 'power2.out' }, 0.55);
+    linha.to(apagada, { opacity: 0, duration: 0.9, ease: 'power2.out' }, 1.05);
   }
 }
 
 function adicionarMovimentoDaFuradeira(linha, furadeira, inicio) {
-  // Deslocamentos em pixels, sobre a ferramenta isolada.
-  // O quadro inteiro não se move. A origem está no corpo da furadeira.
-  linha.to(
-    furadeira,
-    {
-      keyframes: [
-        { x: 1.1, y: 0.35, rotation: 0.3, duration: 0.07 },
-        { x: -0.5, y: -0.15, rotation: -0.22, duration: 0.06 },
-        { x: 2, y: 0.25, rotation: 0.16, scale: 1.012, duration: 0.2 },
-        { x: 0.3, y: 0.45, rotation: -0.24, duration: 0.07 },
-        { x: 1.5, y: 0.1, rotation: 0.2, duration: 0.07 },
-        { x: 2.2, y: 0.15, rotation: 0.08, scale: 1.015, duration: 0.18 },
-        { x: -0.3, y: 0.05, rotation: -0.1, duration: 0.08 },
-        { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.52, ease: 'power2.out' },
-      ],
-      ease: 'none',
-      transformOrigin: '84% 45%',
-    },
-    inicio,
-  );
+  const vibracao = [
+    { x: 0.3, y: 0.08, rotation: 0.12, duration: 0.18, ease: 'power1.in' },
+    { x: 1.6, y: 0.28, rotation: 0.5, duration: 0.11 },
+    { x: -1.3, y: -0.16, rotation: -0.45, duration: 0.1 },
+    { x: 1.8, y: 0.22, rotation: 0.5, duration: 0.1 },
+    { x: -1.5, y: -0.18, rotation: -0.48, duration: 0.1 },
+    { x: 1.4, y: 0.2, rotation: 0.42, duration: 0.1 },
+    { x: -1.2, y: -0.12, rotation: -0.36, duration: 0.1 },
+    { x: 1.1, y: 0.14, rotation: 0.3, duration: 0.11 },
+    { x: -0.6, y: -0.08, rotation: -0.18, duration: 0.14, ease: 'power1.out' },
+    { x: 0, y: 0, rotation: 0, duration: 0.46, ease: 'power2.out' },
+  ];
+
+  gsap.set(furadeira, { transformOrigin: '64.1% 98.9%', x: 0, y: 0, rotation: 0 });
+  linha.to(furadeira, { keyframes: vibracao, ease: 'none' }, inicio);
+}
+
+function agendarSom(linha, seletor, tempo) {
+  const audio = document.querySelector(seletor);
+  if (!audio || !temFonteDeAudio(audio)) return;
+  linha.call(() => {
+    audio.currentTime = 0;
+    const toque = audio.play();
+    if (toque) toque.catch(() => {});
+  }, null, tempo);
+}
+
+function pararSom(seletor) {
+  const audio = document.querySelector(seletor);
+  if (!audio || !temFonteDeAudio(audio)) return;
+  audio.pause();
+  audio.currentTime = 0;
+}
+
+function temFonteDeAudio(audio) {
+  return Boolean(audio.getAttribute('src') || audio.querySelector('source[src]'));
 }
 
 function observarReducaoDeMovimento(linha, dim, lampada, simbolos, textos, luminaria) {
@@ -323,6 +335,8 @@ function observarReducaoDeMovimento(linha, dim, lampada, simbolos, textos, lumin
     gsap.set(lampada, { rotation: 0, opacity: luminaria ? 0.42 : 0 });
     if (luminaria) gsap.set(luminaria, { rotation: 0 });
     gsap.set('[data-luminaria-apagada]', { opacity: 0 });
+    gsap.set('[data-furadeira]', { x: 0, y: 0, rotation: 0 });
+    pararSom('[data-som-furadeira]');
     document.documentElement.classList.add('reduce-motion');
     document.documentElement.dataset.abertura = 'concluida';
   };
