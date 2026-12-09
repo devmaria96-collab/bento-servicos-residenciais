@@ -151,9 +151,6 @@ export function iniciarSequenciaDeAbertura() {
   const textos = document.querySelectorAll('[data-entrada]');
   const tituloCena = document.querySelector('[data-chamada-titulo]');
   const subtituloCena = document.querySelector('[data-chamada-subtitulo]');
-  const furadeira = document.querySelector('[data-furadeira]');
-  const cenaSemFuradeira = document.querySelector('[data-cena-sem-furadeira]');
-  const furadeiraPronta = Boolean(furadeira && cenaSemFuradeira);
   const luminaria = document.querySelector('[data-luminaria]');
   const paredeSemLuminaria = document.querySelector('[data-parede-sem-luminaria]');
   const apagada = document.querySelector('[data-luminaria-apagada]');
@@ -206,17 +203,8 @@ export function iniciarSequenciaDeAbertura() {
 
   agendarSom(linha, '[data-som-interruptor]', 1);
 
-  const inicioFuradeira = 2;
-  linha.addLabel('furadeira', inicioFuradeira);
-
-  if (furadeiraPronta) {
-    adicionarMovimentoDaFuradeira(linha, furadeira, inicioFuradeira);
-    agendarSom(linha, '[data-som-furadeira]', inicioFuradeira);
-    linha.call(() => pararSom('[data-som-furadeira]'), null, inicioFuradeira + 1.5);
-  }
-
-  const inicioSimbolos = 3.5;
-  const inicioTexto = 4.15;
+  const inicioSimbolos = 2;
+  const inicioTexto = 2.65;
 
   linha.addLabel('simbolos', inicioSimbolos);
   linha
@@ -244,13 +232,13 @@ export function iniciarSequenciaDeAbertura() {
       tituloCena,
       { opacity: 0, y: 18 },
       { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out', clearProps: 'transform' },
-      4,
+      2.5,
     );
     linha.fromTo(
       subtituloCena,
       { opacity: 0, y: 14 },
       { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', clearProps: 'transform' },
-      5,
+      3.5,
     );
   }
 
@@ -281,24 +269,6 @@ function adicionarBalancoDaLuminaria(linha, luminaria, luz, apagada) {
   }
 }
 
-function adicionarMovimentoDaFuradeira(linha, furadeira, inicio) {
-  const vibracao = [
-    { x: 0.3, y: 0.08, rotation: 0.12, duration: 0.18, ease: 'power1.in' },
-    { x: 1.6, y: 0.28, rotation: 0.5, duration: 0.11 },
-    { x: -1.3, y: -0.16, rotation: -0.45, duration: 0.1 },
-    { x: 1.8, y: 0.22, rotation: 0.5, duration: 0.1 },
-    { x: -1.5, y: -0.18, rotation: -0.48, duration: 0.1 },
-    { x: 1.4, y: 0.2, rotation: 0.42, duration: 0.1 },
-    { x: -1.2, y: -0.12, rotation: -0.36, duration: 0.1 },
-    { x: 1.1, y: 0.14, rotation: 0.3, duration: 0.11 },
-    { x: -0.6, y: -0.08, rotation: -0.18, duration: 0.14, ease: 'power1.out' },
-    { x: 0, y: 0, rotation: 0, duration: 0.46, ease: 'power2.out' },
-  ];
-
-  gsap.set(furadeira, { transformOrigin: '64.1% 98.9%', x: 0, y: 0, rotation: 0 });
-  linha.to(furadeira, { keyframes: vibracao, ease: 'none' }, inicio);
-}
-
 function agendarSom(linha, seletor, tempo) {
   const audio = document.querySelector(seletor);
   if (!audio || !temFonteDeAudio(audio)) return;
@@ -307,13 +277,6 @@ function agendarSom(linha, seletor, tempo) {
     const toque = audio.play();
     if (toque) toque.catch(() => {});
   }, null, tempo);
-}
-
-function pararSom(seletor) {
-  const audio = document.querySelector(seletor);
-  if (!audio || !temFonteDeAudio(audio)) return;
-  audio.pause();
-  audio.currentTime = 0;
 }
 
 function temFonteDeAudio(audio) {
@@ -335,8 +298,6 @@ function observarReducaoDeMovimento(linha, dim, lampada, simbolos, textos, lumin
     gsap.set(lampada, { rotation: 0, opacity: luminaria ? 0.42 : 0 });
     if (luminaria) gsap.set(luminaria, { rotation: 0 });
     gsap.set('[data-luminaria-apagada]', { opacity: 0 });
-    gsap.set('[data-furadeira]', { x: 0, y: 0, rotation: 0 });
-    pararSom('[data-som-furadeira]');
     document.documentElement.classList.add('reduce-motion');
     document.documentElement.dataset.abertura = 'concluida';
   };
@@ -345,4 +306,24 @@ function observarReducaoDeMovimento(linha, dim, lampada, simbolos, textos, lumin
   media.addEventListener('change', (evento) => {
     if (evento.matches) concluir();
   });
+}
+
+export function manterChamadaNaCena() {
+  const chamada = document.querySelector('.hero__chamada');
+  const intro = document.querySelector('.hero__intro');
+  const proxima = document.getElementById('quem-sou');
+  if (!chamada) return;
+
+  const textos = [...chamada.children];
+  const atualizar = () => {
+    textos.forEach((texto) => {
+      const base = texto.getBoundingClientRect().bottom;
+      const coberta = [intro, proxima].some((el) => el && el.getBoundingClientRect().top < base);
+      texto.classList.toggle('is-coberta', coberta);
+    });
+  };
+
+  atualizar();
+  window.addEventListener('scroll', atualizar, { passive: true });
+  window.addEventListener('resize', atualizar);
 }

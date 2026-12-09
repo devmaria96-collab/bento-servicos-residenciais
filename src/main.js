@@ -1,5 +1,7 @@
 import './styles/main.css';
-import { iniciarSequenciaDeAbertura, prepararCena } from './js/animations.js';
+import { iniciarApresentacao, atualizarApresentacao } from './js/apresentacao.js';
+import { iniciarSequenciaDeAbertura, manterChamadaNaCena, prepararCena } from './js/animations.js';
+import { iniciarGaleria } from './js/galeria.js';
 import { iniciarNavegacao } from './js/navigation.js';
 
 document.documentElement.setAttribute('data-script', 'ok');
@@ -7,6 +9,9 @@ document.documentElement.setAttribute('data-script', 'ok');
 const imagem = document.querySelector('[data-cena-imagem]');
 
 iniciarNavegacao();
+iniciarGaleria();
+iniciarApresentacao();
+manterChamadaNaCena();
 
 async function iniciar() {
   try {
@@ -20,6 +25,8 @@ async function iniciar() {
   } catch (erro) {
     console.error(erro);
     document.documentElement.classList.add('reduce-motion');
+  } finally {
+    atualizarApresentacao();
   }
 }
 

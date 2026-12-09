@@ -33,6 +33,9 @@
       html.js:not(.reduce-motion) [data-chamada-titulo],
       html.js:not(.reduce-motion) [data-chamada-subtitulo] { opacity: 0; }
       html.js:not(.reduce-motion) [data-luz-ambiente] { opacity: 1; }
+      html.js:not(.reduce-motion) [data-sobre-titulo],
+      html.js:not(.reduce-motion) [data-sobre-item],
+      html.js:not(.reduce-motion) [data-sobre-foto] { opacity: 0; }
     </style>
   </head>
   <body>
@@ -74,8 +77,10 @@
     </div>
 
     <header class="site-header" data-header>
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-        <a class="brand" href="#inicio">Elétrica · Móveis</a>
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2">
+        <a class="brand" href="#inicio">
+          <img src="/images/logo.bento.png" alt="Bento — Montagem de Móveis e Elétrica" width="1536" height="1024" />
+        </a>
         <button
           class="menu-button md:hidden"
           type="button"
@@ -100,7 +105,7 @@
     <main id="conteudo">
       <section class="hero" id="inicio" aria-labelledby="titulo-inicio">
         <div class="hero__chamada">
-          <p class="hero__titulo" data-chamada-titulo>
+          <p class="hero__titulo" id="titulo-inicio" data-chamada-titulo>
             <span>Soluções práticas</span>
             <span>para o seu dia a dia</span>
           </p>
@@ -108,21 +113,28 @@
             Serviços de montagem de móveis e ajustes elétricos com qualidade e preço justo.
           </p>
         </div>
-        <div class="hero__intro">
-          <p class="eyebrow" data-entrada>Elétrica e montagem de móveis</p>
-          <h1 id="titulo-inicio" data-entrada>Nome do empreendedor</h1>
-          <p class="lead" data-entrada>Frase de apresentação</p>
-          <div data-entrada>
-            <a class="button" href="#fale-comigo">Solicitar orçamento</a>
-          </div>
-        </div>
       </section>
 
-      <section class="relative z-10 px-5 py-20 md:py-28" id="quem-sou" aria-labelledby="titulo-quem">
-        <div class="panel mx-auto max-w-3xl px-6 py-10 md:px-12 md:py-14">
-          <p class="eyebrow">Sobre</p>
-          <h2 id="titulo-quem">Quem sou eu</h2>
-          <p class="prose mt-6">Espaço reservado para a descrição profissional.</p>
+      <section class="sobre" id="quem-sou" aria-labelledby="titulo-quem">
+        <div class="sobre__layout">
+          <h2 class="sobre__titulo" id="titulo-quem" data-sobre-titulo>Quem sou eu</h2>
+          <p class="sobre__nome" data-sobre-item>Bento Calvalcante</p>
+          <figure class="sobre__foto" data-sobre-foto></figure>
+          <div class="sobre__texto">
+            <p data-sobre-item>
+              Olá! Tenho 30 anos e trabalho há <span class="sobre__destaque">mais de 5 anos</span> com montagem de móveis e serviços elétricos.
+            </p>
+            <p data-sobre-item>
+              Sou um profissional dedicado, responsável e comprometido com a qualidade de cada serviço que realizo. Acredito que um trabalho bem-feito começa com a atenção aos detalhes, o respeito ao cliente e o cuidado com cada ambiente.
+            </p>
+            <p data-sobre-item>
+              Busco constantemente aprimorar meus conhecimentos e oferecer soluções práticas, seguras e eficientes, sempre prezando pela organização, pela qualidade e pelo preço justo.
+            </p>
+            <p data-sobre-item>
+              Meu objetivo vai além de simplesmente realizar um serviço: quero proporcionar tranquilidade e satisfação a cada cliente, construindo uma relação de confiança por meio do meu trabalho.
+            </p>
+          </div>
+          <p class="sobre__fecho" data-sobre-item>Seu espaço merece cuidado, e meu compromisso é fazer bem-feito.</p>
         </div>
       </section>
 
@@ -141,11 +153,23 @@
             </article>
           </div>
           <h3 class="mt-12">Trabalhos realizados</h3>
-          <ul class="mt-6 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-3">
-            <li class="frame-slot">Fotografia</li>
-            <li class="frame-slot">Fotografia</li>
-            <li class="frame-slot">Fotografia</li>
-          </ul>
+          <div class="galeria" data-galeria>
+            <div class="galeria__filtros" role="group" aria-label="Filtrar trabalhos realizados">
+              <button class="galeria__filtro" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+              <button class="galeria__filtro" type="button" data-filtro="foto" aria-pressed="false">Fotografias</button>
+              <button class="galeria__filtro" type="button" data-filtro="video" aria-pressed="false">Vídeos</button>
+            </div>
+            <ul class="galeria__grade" data-galeria-grade></ul>
+            <p class="galeria__vazio" data-galeria-vazio role="status">Os trabalhos realizados em fotografia e vídeo serão publicados neste espaço.</p>
+            <dialog class="visor" data-visor aria-labelledby="titulo-visor">
+              <div class="visor__barra">
+                <p class="visor__titulo" id="titulo-visor" data-visor-titulo></p>
+                <button class="visor__fechar" type="button" data-visor-fechar>Fechar</button>
+              </div>
+              <img class="visor__foto" data-visor-foto alt="" hidden />
+              <video class="visor__video" data-visor-video controls playsinline preload="none" hidden></video>
+            </dialog>
+          </div>
         </div>
       </section>
 

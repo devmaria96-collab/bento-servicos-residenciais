@@ -48,12 +48,9 @@
   object-position: center center;
 }
 
-/* Véu inicial. Mais denso sobre a luminária (miolo em 20% × 29%), sem apagar o cômodo. */
+/* A camada escura sobre a foto foi removida. O elemento segue na timeline. */
 .scene__dim {
-  background:
-    radial-gradient(ellipse 28% 34% at 22% 36%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 74%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.4) 100%),
-    rgba(0, 0, 0, 0.32);
+  background: transparent;
   opacity: 0;
 }
 
@@ -109,7 +106,7 @@
   pointer-events: none;
 }
 
-/* A furadeira fica sobre a bancada e vibra em torno da base. */
+/* A furadeira permanece estática sobre a bancada. */
 .scene__tool {
   position: absolute;
   left: 83.922%;
