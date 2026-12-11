@@ -1,4 +1,3 @@
-import './styles/main.css';
 import { iniciarApresentacao, atualizarApresentacao } from './js/apresentacao.js';
 import { iniciarSequenciaDeAbertura, manterChamadaNaCena, prepararCena } from './js/animations.js';
 import { iniciarGaleria } from './js/galeria.js';
@@ -26,7 +25,18 @@ async function iniciar() {
     console.error(erro);
     document.documentElement.classList.add('reduce-motion');
   } finally {
+    const posicao = window.scrollY;
     atualizarApresentacao();
+    if (Math.abs(window.scrollY - posicao) > 1) {
+      document.documentElement.scrollTop = posicao;
+    }
+    const liberarRolagemSuave = () => {
+      requestAnimationFrame(() => {
+        document.documentElement.style.scrollBehavior = '';
+      });
+    };
+    if (document.readyState === 'complete') liberarRolagemSuave();
+    else window.addEventListener('load', liberarRolagemSuave, { once: true });
   }
 }
 

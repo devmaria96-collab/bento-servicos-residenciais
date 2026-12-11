@@ -24,7 +24,7 @@
 
 @media (max-aspect-ratio: 5/4) {
   .scene__frame {
-    top: 4.75rem;
+    top: 6.25rem;
     width: 100vw;
     height: auto;
   }

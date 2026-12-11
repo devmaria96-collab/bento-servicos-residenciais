@@ -12,13 +12,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      />
+    </noscript>
+    <link rel="stylesheet" href="/src/styles/main.css" />
     <link rel="preload" as="image" href="/images/layers/fundo-paginainicial.png" type="image/png" />
     <link rel="preload" as="image" href="/images/layers/luminaria-paginainicial.png" type="image/png" />
     <script>
       document.documentElement.classList.add('js');
+      document.documentElement.style.scrollBehavior = 'auto';
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('reduce-motion');
       }
@@ -29,6 +40,39 @@
       }, 4000);
     </script>
     <style>
+      html { background: #09090b; color-scheme: dark; }
+      body { margin: 0; background: #09090b; color: #f6f3ee; }
+      .skip { position: absolute; left: 1rem; top: -4rem; }
+      .skip:focus { top: 1rem; }
+      .scene {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        background: #09090b;
+      }
+      .scene__frame {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: max(100vw, calc(100svh * 1642 / 958));
+        aspect-ratio: 1642 / 958;
+        overflow: hidden;
+        transform: translateX(-50%);
+      }
+      @media (max-aspect-ratio: 5/4) {
+        .scene__frame { top: 6.25rem; width: 100vw; height: auto; }
+      }
+      .scene__motion,
+      .scene__photo,
+      .scene__plate,
+      .scene__fixture,
+      .scene__tool,
+      .scene__emblem,
+      .scene__dim,
+      .scene__lamp,
+      .scene__symbols { position: absolute; }
+      .scene__photo,
+      .scene__plate { inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
       html.js:not(.reduce-motion) [data-entrada] { opacity: 0; }
       html.js:not(.reduce-motion) [data-chamada-titulo],
       html.js:not(.reduce-motion) [data-chamada-subtitulo] { opacity: 0; }
@@ -87,8 +131,10 @@
           data-menu-botao
           aria-expanded="false"
           aria-controls="menu"
+          aria-label="Abrir menu"
         >
-          Menu
+          <span class="menu-button__icone" aria-hidden="true"></span>
+          <span class="menu-button__rotulo" data-menu-rotulo>Menu</span>
         </button>
         <nav class="site-nav" id="menu" data-menu aria-label="Seções">
           <ul class="m-0 list-none p-0">
@@ -193,7 +239,7 @@
     </main>
 
     <footer class="site-footer">
-      <p class="mx-auto max-w-3xl">Elétrica e montagem de móveis</p>
+      <p>© 2026 - Todos os direitos reservados - <span>M.TAVARESWEB</span></p>
     </footer>
 
     <noscript>

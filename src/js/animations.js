@@ -68,8 +68,15 @@ export function prepararCena(imagem) {
 }
 
 function posicionarQuadro(quadro, proporcao) {
-  const larguraViewport = window.innerWidth;
-  const alturaViewport = window.innerHeight;
+  const larguraJanela = window.innerWidth;
+  const alturaJanela = window.innerHeight;
+  const telaPequena = larguraJanela < 1024;
+  const larguraViewport = telaPequena
+    ? Math.min(larguraJanela, document.documentElement.clientWidth || larguraJanela)
+    : larguraJanela;
+  const alturaViewport = telaPequena
+    ? Math.min(alturaJanela, document.documentElement.clientHeight || alturaJanela)
+    : alturaJanela;
 
   let largura;
   let altura;
@@ -148,7 +155,7 @@ export function iniciarSequenciaDeAbertura() {
   const dim = document.querySelector('[data-luz-ambiente]');
   const lampada = document.querySelector('[data-luz-lampada]');
   const simbolos = document.querySelector('[data-luz-simbolos]');
-  const textos = document.querySelectorAll('[data-entrada]');
+  const textos = [...document.querySelectorAll('[data-entrada]')];
   const tituloCena = document.querySelector('[data-chamada-titulo]');
   const subtituloCena = document.querySelector('[data-chamada-subtitulo]');
   const luminaria = document.querySelector('[data-luminaria]');
@@ -163,7 +170,7 @@ export function iniciarSequenciaDeAbertura() {
 
   gsap.set(dim, { opacity: 1 });
   gsap.set([lampada, simbolos], { opacity: 0 });
-  gsap.set(textos, { opacity: 0, y: 18 });
+  if (textos.length) gsap.set(textos, { opacity: 0, y: 18 });
   if (tituloCena && subtituloCena) {
     gsap.set([tituloCena, subtituloCena], { opacity: 0, y: 16 });
   }
@@ -213,19 +220,21 @@ export function iniciarSequenciaDeAbertura() {
     .to(simbolos, { opacity: 0, duration: 0.16, ease: 'power1.out' }, inicioSimbolos + 0.34);
 
   linha.addLabel('interface', inicioTexto);
-  linha.fromTo(
-    textos,
-    { opacity: 0, y: 18 },
-    {
-      opacity: 1,
-      y: 0,
-      duration: 0.7,
-      stagger: 0.12,
-      ease: 'power2.out',
-      clearProps: 'transform',
-    },
-    inicioTexto,
-  );
+  if (textos.length) {
+    linha.fromTo(
+      textos,
+      { opacity: 0, y: 18 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: 'power2.out',
+        clearProps: 'transform',
+      },
+      inicioTexto,
+    );
+  }
 
   if (tituloCena && subtituloCena) {
     linha.fromTo(
@@ -289,7 +298,7 @@ function observarReducaoDeMovimento(linha, dim, lampada, simbolos, textos, lumin
   const concluir = () => {
     linha.progress(1).kill();
     gsap.set([dim, lampada, simbolos], { opacity: 0 });
-    gsap.set(textos, { opacity: 1, y: 0, clearProps: 'transform' });
+    if (textos.length) gsap.set(textos, { opacity: 1, y: 0, clearProps: 'transform' });
     gsap.set('[data-chamada-titulo], [data-chamada-subtitulo]', {
       opacity: 1,
       y: 0,

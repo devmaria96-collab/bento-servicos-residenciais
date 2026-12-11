@@ -4,17 +4,24 @@ export function iniciarNavegacao() {
   const botao = document.querySelector('[data-menu-botao]');
   const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  const rotulo = botao?.querySelector('[data-menu-rotulo]');
+
+  const definirRotulo = (texto, aberto) => {
+    if (!botao) return;
+    botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    if (rotulo) rotulo.textContent = texto;
+  };
+
   const fecharMenu = () => {
     if (!menu || !botao) return;
     menu.classList.remove('is-open');
-    botao.setAttribute('aria-expanded', 'false');
-    botao.textContent = 'Menu';
+    definirRotulo('Menu', false);
   };
 
   const abrirMenu = () => {
     menu.classList.add('is-open');
-    botao.setAttribute('aria-expanded', 'true');
-    botao.textContent = 'Fechar';
+    definirRotulo('Fechar', true);
     const primeiroLink = menu.querySelector('a');
     primeiroLink?.focus();
   };
